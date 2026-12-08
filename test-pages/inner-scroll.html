@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8><title>app shell (inner scroll)</title>
+<style>
+html,body{height:100%;margin:0;overflow:hidden;font:16px system-ui;background:#222;color:#eee}
+header{height:60px;background:#111;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid #444}
+.wrap{display:flex;height:calc(100% - 61px)}
+nav{width:240px;background:#1b1b1b;overflow:auto;padding:12px;box-sizing:border-box}
+nav div{padding:10px 8px}
+#app{flex:1;overflow:auto;padding:20px}
+.card{height:260px;margin-bottom:20px;border-radius:14px;background:#333;padding:20px;box-sizing:border-box}
+</style>
+<header>APP HEADER</header>
+<div class=wrap><nav><script>for(let i=1;i<=10;i++)document.write('<div>Меню '+i+'</div>')</script></nav>
+<div id=app><script>for(let i=1;i<=12;i++)document.write('<div class=card>Карточка '+i+'</div>')</script></div></div>

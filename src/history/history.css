@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f4f5f7; --card: #fff; --line: #e3e5e9; --fg: #16181d; --muted: #6a707c;
+  --ctl: #eef0f3; --ctl-hover: #e4e7ec; --focus: #3b82f6; --err: #d92d20;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #121315; --card: #1a1c1f; --line: #2a2d33; --fg: #eceef1; --muted: #9096a2; --ctl: #25282d; --ctl-hover: #2e3238; --focus: #6aa2ff; --err: #f97066; } }
+:root[data-theme="dark"] { --bg: #121315; --card: #1a1c1f; --line: #2a2d33; --fg: #eceef1; --muted: #9096a2; --ctl: #25282d; --ctl-hover: #2e3238; --focus: #6aa2ff; --err: #f97066; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 system-ui, "Segoe UI", sans-serif; }
+[hidden] { display: none !important; }
+.page { max-width: 1000px; margin: 0 auto; padding: 36px 20px 64px; }
+.hero { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+.hero img { border-radius: 14px; box-shadow: 0 0 0 1px var(--line); }
+.hero h1 { margin: 0; font-size: 24px; letter-spacing: -.01em; }
+.hero p { margin: 2px 0 0; color: var(--muted); }
+.hero .btn { margin-left: auto; }
+.btn { font: inherit; font-weight: 500; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.btn:hover { color: var(--fg); background: var(--ctl); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.empty { text-align: center; color: var(--muted); padding: 80px 0; font-size: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.item { position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; transition: transform .15s, box-shadow .15s; }
+.item:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,.14); }
+.thumb { display: block; height: 170px; background: var(--ctl); overflow: hidden; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.meta { padding: 12px 14px 14px; min-width: 0; }
+.meta b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta small { display: block; color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.del { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; padding: 7px; border: 0; border-radius: 50%; background: rgba(20,20,22,.7); color: #fff; cursor: pointer; opacity: 0; transition: opacity .15s, background .15s; }
+.item:hover .del, .del:focus-visible { opacity: 1; }
+.del:hover { background: var(--err); }
+.del svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+/* выбор */
+.bar { position: sticky; top: 12px; z-index: 3; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; padding: 10px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+.all { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 500; }
+.sel { color: var(--muted); margin-right: auto; }
+select { font: inherit; color: var(--fg); background: var(--ctl); border: 0; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+.bar .btn { background: var(--fg); color: var(--bg); border-color: transparent; }
+.bar .btn:hover { opacity: .88; background: var(--fg); color: var(--bg); }
+.bar .btn:disabled { opacity: .4; cursor: default; }
+.chk { appearance: none; margin: 0; width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--muted); background: var(--card); cursor: pointer; display: inline-grid; place-items: center; transition: background .12s, border-color .12s; flex: none; }
+.chk:checked, .chk:indeterminate { background: var(--fg); border-color: var(--fg); }
+.chk:checked::after { content: ""; width: 5px; height: 10px; border: solid var(--bg); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+.chk:indeterminate::after { content: ""; width: 10px; height: 2px; background: var(--bg); }
+.chk:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.item .chk { position: absolute; top: 10px; left: 10px; z-index: 2; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+.item.selected { border-color: var(--fg); box-shadow: 0 0 0 1px var(--fg); }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); padding: 10px 18px; border-radius: 999px; background: var(--fg); color: var(--bg); font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+
+button.round { position: relative; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--fg); color: var(--bg); cursor: pointer; transition: transform .12s, opacity .15s, background .15s; }
+button.round svg { grid-area: 1 / 1; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s, opacity .2s; }
+button.round:hover:not(:disabled) { transform: translateY(-1px); }
+button.round:disabled:not(.busy):not(.ok) { opacity: .35; background: var(--ctl); color: var(--muted); }
+button.round:disabled { cursor: default; }
+button.round.danger:not(:disabled), button.round.danger.busy, button.round.danger.ok { background: var(--err); color: #fff; }
+button.round svg.tick { opacity: 0; transform: scale(.4); }
+button.round svg.tick path { stroke-dasharray: 24; stroke-dashoffset: 24; }
+button.round.ok svg:not(.tick) { opacity: 0; transform: scale(.4); }
+button.round.ok svg.tick { opacity: 1; transform: scale(1); }
+button.round.ok svg.tick path { animation: draw .4s .1s ease forwards; }
+button.round.pop { animation: pop .35s ease; }
+@keyframes pop { 0% { transform: scale(1); } 35% { transform: scale(.82); } 70% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { button.round, button.round svg, button.round svg.tick path { animation: none !important; transition: none; } }

@@ -1,0 +1,418 @@
+{
+  "extName": {
+    "message": "Page Screenshot"
+  },
+  "extDescription": {
+    "message": "Скриншот страницы в разрешении монитора: без курсора и hover-эффектов, с просмотром, копированием и сохранением."
+  },
+  "actionTitle": {
+    "message": "Сделать скриншот страницы"
+  },
+  "cmdFull": {
+    "message": "Скриншот всей страницы"
+  },
+  "cmdVisible": {
+    "message": "Скриншот видимой области"
+  },
+  "menuFull": {
+    "message": "Снять всю страницу"
+  },
+  "menuVisible": {
+    "message": "Снять видимую область"
+  },
+  "menuSettings": {
+    "message": "Настройки"
+  },
+  "errRestricted": {
+    "message": "На этой странице расширения не могут делать скриншоты (служебная страница браузера, магазин расширений или PDF-просмотрщик)."
+  },
+  "errDebuggerBusy": {
+    "message": "К вкладке уже подключён отладчик (например, DevTools). Закройте DevTools или выберите способ «Прокрутка и склейка» в настройках."
+  },
+  "errGeneric": {
+    "message": "Не удалось сделать скриншот: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errFileAccess": {
+    "message": "Для file:// страниц включите «Разрешить доступ к URL файлов» в настройках расширения."
+  },
+  "notifTitle": {
+    "message": "Page Screenshot"
+  },
+  "warnTruncated": {
+    "message": "Страница слишком большая: часть содержимого обрезана по лимиту браузера."
+  },
+  "warnInnerScroll": {
+    "message": "На странице прокручивается внутренний контейнер, снят он."
+  },
+  "vTitle": {
+    "message": "Скриншот"
+  },
+  "vCopy": {
+    "message": "Копировать"
+  },
+  "vSave": {
+    "message": "Сохранить"
+  },
+  "vCrop": {
+    "message": "Обрезать"
+  },
+  "vApply": {
+    "message": "Применить"
+  },
+  "vCancel": {
+    "message": "Отмена"
+  },
+  "vResetCrop": {
+    "message": "Сбросить обрезку"
+  },
+  "vFit": {
+    "message": "По ширине"
+  },
+  "v100": {
+    "message": "100%"
+  },
+  "vInfo": {
+    "message": "Информация"
+  },
+  "vFormat": {
+    "message": "Формат"
+  },
+  "vQuality": {
+    "message": "Качество"
+  },
+  "vSavePart": {
+    "message": "Сохранить часть"
+  },
+  "vSaveAll": {
+    "message": "Сохранить все"
+  },
+  "vCopied": {
+    "message": "Скопировано в буфер обмена"
+  },
+  "vCopiedPng": {
+    "message": "Скопировано (в буфер обмена всегда копируется PNG)"
+  },
+  "vSaved": {
+    "message": "Сохранено"
+  },
+  "vCopyFail": {
+    "message": "Не удалось скопировать: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "vSaveFail": {
+    "message": "Не удалось сохранить: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "vPart": {
+    "message": "Часть $p1$ из $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "vNotFound": {
+    "message": "Скриншот не найден или устарел. Сделайте новый."
+  },
+  "vCropHintStart": {
+    "message": "Зажмите левую кнопку мыши и выделите область, которую нужно оставить"
+  },
+  "vCropHintEdit": {
+    "message": "Потяните за углы и края, чтобы изменить область. <kbd>Enter</kbd> — применить, <kbd>Esc</kbd> — отмена"
+  },
+  "vCropHint": {
+    "message": "Выделите область. Размер: $p1$ × $p2$ px",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "vCropped": {
+    "message": "Обрезка: $p1$ × $p2$ px",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "iSize": {
+    "message": "Размер (px устройства)"
+  },
+  "iCss": {
+    "message": "Размер (CSS px)"
+  },
+  "iDpr": {
+    "message": "Масштаб экрана (DPR)"
+  },
+  "iTitle": {
+    "message": "Заголовок"
+  },
+  "iUrl": {
+    "message": "Адрес"
+  },
+  "iDate": {
+    "message": "Дата и время"
+  },
+  "iMethod": {
+    "message": "Способ съёмки"
+  },
+  "iMode": {
+    "message": "Режим"
+  },
+  "iParts": {
+    "message": "Частей"
+  },
+  "iWeight": {
+    "message": "Размер файла"
+  },
+  "mFull": {
+    "message": "Вся страница"
+  },
+  "mVisible": {
+    "message": "Видимая область"
+  },
+  "mCdp": {
+    "message": "CDP (отладчик)"
+  },
+  "mStitch": {
+    "message": "Прокрутка и склейка"
+  },
+  "oTitle": {
+    "message": "Настройки Page Screenshot"
+  },
+  "oCapture": {
+    "message": "Съёмка"
+  },
+  "oMethod": {
+    "message": "Способ съёмки"
+  },
+  "oMethodHelp": {
+    "message": "CDP делает кадр на уровне движка (без склеек, но Chrome ненадолго показывает плашку отладки). Склейка не показывает плашку, но прячет sticky-элементы скриптом."
+  },
+  "oDefaultMode": {
+    "message": "Режим по умолчанию (клик по иконке)"
+  },
+  "oDelay": {
+    "message": "Задержка перед съёмкой, мс"
+  },
+  "oFormat": {
+    "message": "Формат"
+  },
+  "oDefaultFormat": {
+    "message": "Формат по умолчанию"
+  },
+  "oJpegQ": {
+    "message": "Качество JPEG"
+  },
+  "oWebpQ": {
+    "message": "Качество WebP"
+  },
+  "oPdfLayout": {
+    "message": "Раскладка PDF"
+  },
+  "oPdfA4": {
+    "message": "Листы A4"
+  },
+  "oPdfSingle": {
+    "message": "Одна длинная страница"
+  },
+  "oSaveAs": {
+    "message": "Спрашивать, куда сохранять"
+  },
+  "oFilename": {
+    "message": "Шаблон имени файла"
+  },
+  "oFilenameHelp": {
+    "message": "Доступно: {title}, {host}, {date}, {time}"
+  },
+  "oAuto": {
+    "message": "Автодействия"
+  },
+  "oAutoCopy": {
+    "message": "Автоматически копировать в буфер обмена"
+  },
+  "oAutoSave": {
+    "message": "Автоматически сохранять файл"
+  },
+  "oPage": {
+    "message": "Обработка страницы"
+  },
+  "oHideScroll": {
+    "message": "Скрывать полосы прокрутки"
+  },
+  "oHideSticky": {
+    "message": "Скрывать sticky/fixed элементы при склейке"
+  },
+  "oLazy": {
+    "message": "Пролистывать страницу для lazy-загрузки"
+  },
+  "oShortcuts": {
+    "message": "Горячие клавиши"
+  },
+  "oShortcutsLink": {
+    "message": "Изменить сочетания"
+  },
+  "oShortcutNone": {
+    "message": "не назначено"
+  },
+  "oReset": {
+    "message": "Сбросить по умолчанию"
+  },
+  "oSaved": {
+    "message": "Сохранено"
+  },
+  "oFileHint": {
+    "message": "Для съёмки file:// страниц включите «Разрешить доступ к URL файлов» в chrome://extensions."
+  },
+  "popupWorking": {
+    "message": "Идёт съёмка страницы…"
+  },
+  "popupDone": {
+    "message": "Готово, открываю результат…"
+  },
+  "popupOpenSettings": {
+    "message": "Настройки"
+  },
+  "oAppearance": {
+    "message": "Оформление"
+  },
+  "oTheme": {
+    "message": "Тема"
+  },
+  "tSystem": {
+    "message": "Системная"
+  },
+  "tLight": {
+    "message": "Светлая"
+  },
+  "tDark": {
+    "message": "Тёмная"
+  },
+  "menuHistory": {
+    "message": "История"
+  },
+  "oHistory": {
+    "message": "История"
+  },
+  "oHistoryLimit": {
+    "message": "Сколько скриншотов хранить"
+  },
+  "oHistoryHint": {
+    "message": "Скриншоты хранятся локально в браузере. 0 — не хранить историю."
+  },
+  "hEmpty": {
+    "message": "История пуста. Сделайте первый скриншот."
+  },
+  "hDelete": {
+    "message": "Удалить"
+  },
+  "hSelectAll": {
+    "message": "Выбрать все"
+  },
+  "hSelected": {
+    "message": "Выбрано: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hAction": {
+    "message": "Действие…"
+  },
+  "hActDownload": {
+    "message": "Скачать выбранные"
+  },
+  "hActDelete": {
+    "message": "Удалить выбранные"
+  },
+  "hApply": {
+    "message": "Применить"
+  },
+  "hConfirmDelete": {
+    "message": "Удалить выбранные скриншоты ($p1$)?",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hDownloading": {
+    "message": "Скачано: $p1$ из $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "hDownloaded": {
+    "message": "Готово, скачано файлов: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hOpen": {
+    "message": "Открыть"
+  },
+  "popupProgress": {
+    "message": "Прогресс"
+  },
+  "vCopyTip": {
+    "message": "Копировать (Ctrl+C)"
+  },
+  "vSaveTip": {
+    "message": "Сохранить (Ctrl+S)"
+  },
+  "popupNoTab": {
+    "message": "Не удалось определить вкладку."
+  },
+  "oSubtitle": {
+    "message": "Скриншоты страниц в разрешении вашего монитора"
+  },
+  "oCdpTitle": {
+    "message": "CDP (быстро)"
+  },
+  "oCdpDesc": {
+    "message": "Снимок на уровне движка: быстро и без склеек. Chrome ненадолго показывает плашку отладки."
+  },
+  "oStitchTitle": {
+    "message": "Склейка"
+  },
+  "oStitchDesc": {
+    "message": "Без плашки отладки, но медленнее: Chrome разрешает около 2 кадров в секунду."
+  },
+  "oShortcutsHelp": {
+    "message": "Назначаются в настройках Chrome."
+  },
+  "oLazyHelp": {
+    "message": "Включается только если на странице есть lazy-картинки."
+  }
+}

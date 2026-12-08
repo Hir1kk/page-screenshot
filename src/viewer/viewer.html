@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="vTitle">Скриншот</title>
+  <link rel="stylesheet" href="./viewer.css" />
+</head>
+<body>
+  <div id="warnings" class="warnings" hidden></div>
+
+  <div class="layout">
+    <nav id="parts" class="parts" hidden></nav>
+    <main id="stage" class="stage">
+      <div id="msg" class="msg" hidden></div>
+      <div id="canvas" class="canvas" hidden>
+        <img id="img" alt="" draggable="false" />
+        <div id="crop-layer" class="crop-layer" hidden>
+          <div id="crop-rect" class="crop-rect">
+            <i data-h="nw"></i><i data-h="n"></i><i data-h="ne"></i>
+            <i data-h="w"></i><i data-h="e"></i>
+            <i data-h="sw"></i><i data-h="s"></i><i data-h="se"></i>
+            <span id="crop-size" class="crop-size"></span>
+          </div>
+        </div>
+      </div>
+    </main>
+    <aside id="info" class="info" hidden>
+      <h2 data-i18n="vInfo">Информация</h2>
+      <dl id="info-list"></dl>
+    </aside>
+  </div>
+
+  <footer class="dock-wrap">
+    <div class="dock toolbar">
+      <div class="group main">
+        <button id="btn-copy" class="round" data-i18n-title="vCopyTip" aria-label="Copy">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+          <svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+        </button>
+        <button id="btn-save" class="round primary" data-i18n-title="vSaveTip" aria-label="Save">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg>
+          <svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+        </button>
+      </div>
+
+      <div class="group">
+        <select id="format" aria-label="Format">
+          <option value="png">PNG</option>
+          <option value="jpeg">JPEG</option>
+          <option value="webp">WebP</option>
+          <option value="pdf">PDF</option>
+        </select>
+        <label id="quality-wrap" class="quality" hidden>
+          <input id="quality" type="range" min="0.3" max="1" step="0.01" />
+          <output id="quality-out"></output>
+        </label>
+        <button id="btn-save-part" hidden data-i18n="vSavePart">Сохранить часть</button>
+        <button id="btn-save-all" hidden data-i18n="vSaveAll">Сохранить все</button>
+      </div>
+
+      <div class="group">
+        <button id="btn-crop" data-i18n="vCrop">Обрезать</button>
+        <button id="btn-crop-apply" class="accent" hidden data-i18n="vApply">Применить</button>
+        <button id="btn-crop-cancel" hidden data-i18n="vCancel">Отмена</button>
+        <button id="btn-crop-reset" hidden data-i18n="vResetCrop">Сбросить обрезку</button>
+      </div>
+
+      <div class="group seg">
+        <button id="z-fit" data-i18n="vFit">По ширине</button>
+        <button id="z-100" data-i18n="v100">100%</button>
+        <button id="z-out" aria-label="-">−</button>
+        <span id="z-label" class="zoom-label">100%</span>
+        <button id="z-in" aria-label="+">+</button>
+      </div>
+
+      <div class="group">
+        <button id="btn-info" data-i18n="vInfo">Информация</button>
+        <button id="btn-history" class="icon" data-i18n-title="menuHistory" aria-label="History">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.8v4.7h4.7"/><path d="M12 7.5V12l3 2"/></svg>
+        </button>
+        <button id="btn-settings" class="icon" data-i18n-title="popupOpenSettings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="crop-hint" class="crop-hint" role="status" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+    <span id="crop-hint-text"></span>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="./viewer.ts"></script>
+</body>
+</html>

@@ -1,0 +1,418 @@
+{
+  "extName": {
+    "message": "Page Screenshot"
+  },
+  "extDescription": {
+    "message": "Page screenshot at monitor resolution: no cursor, no hover effects, with viewer, copy and save."
+  },
+  "actionTitle": {
+    "message": "Take a page screenshot"
+  },
+  "cmdFull": {
+    "message": "Capture full page"
+  },
+  "cmdVisible": {
+    "message": "Capture visible area"
+  },
+  "menuFull": {
+    "message": "Capture full page"
+  },
+  "menuVisible": {
+    "message": "Capture visible area"
+  },
+  "menuSettings": {
+    "message": "Settings"
+  },
+  "errRestricted": {
+    "message": "Extensions cannot capture this page (browser internal page, web store or PDF viewer)."
+  },
+  "errDebuggerBusy": {
+    "message": "A debugger (e.g. DevTools) is already attached to this tab. Close DevTools or choose the \"Scroll and stitch\" method in settings."
+  },
+  "errGeneric": {
+    "message": "Could not capture screenshot: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errFileAccess": {
+    "message": "For file:// pages enable \"Allow access to file URLs\" in the extension settings."
+  },
+  "notifTitle": {
+    "message": "Page Screenshot"
+  },
+  "warnTruncated": {
+    "message": "The page is too large: part of the content was cut by the browser limit."
+  },
+  "warnInnerScroll": {
+    "message": "The page scrolls an inner container; that container was captured."
+  },
+  "vTitle": {
+    "message": "Screenshot"
+  },
+  "vCopy": {
+    "message": "Copy"
+  },
+  "vSave": {
+    "message": "Save"
+  },
+  "vCrop": {
+    "message": "Crop"
+  },
+  "vApply": {
+    "message": "Apply"
+  },
+  "vCancel": {
+    "message": "Cancel"
+  },
+  "vResetCrop": {
+    "message": "Reset crop"
+  },
+  "vFit": {
+    "message": "Fit width"
+  },
+  "v100": {
+    "message": "100%"
+  },
+  "vInfo": {
+    "message": "Info"
+  },
+  "vFormat": {
+    "message": "Format"
+  },
+  "vQuality": {
+    "message": "Quality"
+  },
+  "vSavePart": {
+    "message": "Save part"
+  },
+  "vSaveAll": {
+    "message": "Save all"
+  },
+  "vCopied": {
+    "message": "Copied to clipboard"
+  },
+  "vCopiedPng": {
+    "message": "Copied (clipboard always receives PNG)"
+  },
+  "vSaved": {
+    "message": "Saved"
+  },
+  "vCopyFail": {
+    "message": "Copy failed: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "vSaveFail": {
+    "message": "Save failed: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "vPart": {
+    "message": "Part $p1$ of $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "vNotFound": {
+    "message": "Screenshot not found or expired. Take a new one."
+  },
+  "vCropHintStart": {
+    "message": "Click and drag to select the area you want to keep"
+  },
+  "vCropHintEdit": {
+    "message": "Drag the corners and edges to adjust. <kbd>Enter</kbd> to apply, <kbd>Esc</kbd> to cancel"
+  },
+  "vCropHint": {
+    "message": "Select an area. Size: $p1$ × $p2$ px",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "vCropped": {
+    "message": "Cropped: $p1$ × $p2$ px",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "iSize": {
+    "message": "Size (device px)"
+  },
+  "iCss": {
+    "message": "Size (CSS px)"
+  },
+  "iDpr": {
+    "message": "Device pixel ratio"
+  },
+  "iTitle": {
+    "message": "Title"
+  },
+  "iUrl": {
+    "message": "URL"
+  },
+  "iDate": {
+    "message": "Date and time"
+  },
+  "iMethod": {
+    "message": "Capture method"
+  },
+  "iMode": {
+    "message": "Mode"
+  },
+  "iParts": {
+    "message": "Parts"
+  },
+  "iWeight": {
+    "message": "File size"
+  },
+  "mFull": {
+    "message": "Full page"
+  },
+  "mVisible": {
+    "message": "Visible area"
+  },
+  "mCdp": {
+    "message": "CDP (debugger)"
+  },
+  "mStitch": {
+    "message": "Scroll and stitch"
+  },
+  "oTitle": {
+    "message": "Page Screenshot settings"
+  },
+  "oCapture": {
+    "message": "Capture"
+  },
+  "oMethod": {
+    "message": "Capture method"
+  },
+  "oMethodHelp": {
+    "message": "CDP captures at engine level (no seams, but Chrome briefly shows a debugging bar). Stitching shows no bar but hides sticky elements via script."
+  },
+  "oDefaultMode": {
+    "message": "Default mode (icon click)"
+  },
+  "oDelay": {
+    "message": "Delay before capture, ms"
+  },
+  "oFormat": {
+    "message": "Format"
+  },
+  "oDefaultFormat": {
+    "message": "Default format"
+  },
+  "oJpegQ": {
+    "message": "JPEG quality"
+  },
+  "oWebpQ": {
+    "message": "WebP quality"
+  },
+  "oPdfLayout": {
+    "message": "PDF layout"
+  },
+  "oPdfA4": {
+    "message": "A4 pages"
+  },
+  "oPdfSingle": {
+    "message": "One long page"
+  },
+  "oSaveAs": {
+    "message": "Ask where to save"
+  },
+  "oFilename": {
+    "message": "File name template"
+  },
+  "oFilenameHelp": {
+    "message": "Available: {title}, {host}, {date}, {time}"
+  },
+  "oAuto": {
+    "message": "Auto actions"
+  },
+  "oAutoCopy": {
+    "message": "Copy to clipboard automatically"
+  },
+  "oAutoSave": {
+    "message": "Save file automatically"
+  },
+  "oPage": {
+    "message": "Page processing"
+  },
+  "oHideScroll": {
+    "message": "Hide scrollbars"
+  },
+  "oHideSticky": {
+    "message": "Hide sticky/fixed elements when stitching"
+  },
+  "oLazy": {
+    "message": "Pre-scroll page to trigger lazy loading"
+  },
+  "oShortcuts": {
+    "message": "Shortcuts"
+  },
+  "oShortcutsLink": {
+    "message": "Change shortcuts"
+  },
+  "oShortcutNone": {
+    "message": "not set"
+  },
+  "oReset": {
+    "message": "Reset to defaults"
+  },
+  "oSaved": {
+    "message": "Saved"
+  },
+  "oFileHint": {
+    "message": "To capture file:// pages enable \"Allow access to file URLs\" in chrome://extensions."
+  },
+  "popupWorking": {
+    "message": "Screen capture in progress…"
+  },
+  "popupDone": {
+    "message": "Done, opening result…"
+  },
+  "popupOpenSettings": {
+    "message": "Settings"
+  },
+  "oAppearance": {
+    "message": "Appearance"
+  },
+  "oTheme": {
+    "message": "Theme"
+  },
+  "tSystem": {
+    "message": "System"
+  },
+  "tLight": {
+    "message": "Light"
+  },
+  "tDark": {
+    "message": "Dark"
+  },
+  "menuHistory": {
+    "message": "History"
+  },
+  "oHistory": {
+    "message": "History"
+  },
+  "oHistoryLimit": {
+    "message": "Screenshots to keep"
+  },
+  "oHistoryHint": {
+    "message": "Screenshots are stored locally in the browser. 0 disables history."
+  },
+  "hEmpty": {
+    "message": "History is empty. Take your first screenshot."
+  },
+  "hDelete": {
+    "message": "Delete"
+  },
+  "hSelectAll": {
+    "message": "Select all"
+  },
+  "hSelected": {
+    "message": "Selected: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hAction": {
+    "message": "Action…"
+  },
+  "hActDownload": {
+    "message": "Download selected"
+  },
+  "hActDelete": {
+    "message": "Delete selected"
+  },
+  "hApply": {
+    "message": "Apply"
+  },
+  "hConfirmDelete": {
+    "message": "Delete selected screenshots ($p1$)?",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hDownloading": {
+    "message": "Downloaded: $p1$ of $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "hDownloaded": {
+    "message": "Done, files downloaded: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hOpen": {
+    "message": "Open"
+  },
+  "popupProgress": {
+    "message": "Progress"
+  },
+  "vCopyTip": {
+    "message": "Copy (Ctrl+C)"
+  },
+  "vSaveTip": {
+    "message": "Save (Ctrl+S)"
+  },
+  "popupNoTab": {
+    "message": "Could not find the active tab."
+  },
+  "oSubtitle": {
+    "message": "Page screenshots at your monitor resolution"
+  },
+  "oCdpTitle": {
+    "message": "CDP (fast)"
+  },
+  "oCdpDesc": {
+    "message": "Engine-level capture: fast, no seams. Chrome briefly shows a debugging bar."
+  },
+  "oStitchTitle": {
+    "message": "Stitching"
+  },
+  "oStitchDesc": {
+    "message": "No debugging bar, but slower: Chrome allows about 2 frames per second."
+  },
+  "oShortcutsHelp": {
+    "message": "Assigned in Chrome settings."
+  },
+  "oLazyHelp": {
+    "message": "Runs only when the page has lazy-loaded images."
+  }
+}
