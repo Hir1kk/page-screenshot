@@ -53,6 +53,8 @@ export async function captureStitch(tabId: number, windowId: number, mode: Captu
 
     if (info.inner) warnings.push('warnInnerScroll');
     progress(0.06);
+    // Заранее пролистываем страницу, чтобы отложенные картинки успели загрузиться, а высота — устояться.
+    if (s.preScrollLazyLoad && (await run(tabId, ps.hasLazyContent))) await run(tabId, ps.lazyScroll);
 
     const probeNow = await run(tabId, ps.probe);
     const totalCss = probeNow.scrollHeight;
@@ -60,11 +62,13 @@ export async function captureStitch(tabId: number, windowId: number, mode: Captu
     const frames: Frame[] = [];
     let scale = info.dpr;
     let widthPx = 0;
-    let hidden = false;
     let firstSize: { w: number; h: number } | null = null;
 
-    for (let y = 0; y < totalCss; y += viewH) {
-      const actual = await run(tabId, ps.scrollStep, y);
+    for (let y = 0; y < totalCss;) {
+      const first = y === 0;
+      const last = y + viewH >= totalCss;
+      const phase: ps.FixedPhase = !s.hideStickyOnScroll || (first && last) ? 'none' : first ? 'first' : last ? 'last' : 'middle';
+      const actual = await run(tabId, ps.frameAt, y, phase);
       const blob = await grab();
       if (!firstSize) firstSize = await blobSize(blob);   // остальные кадры того же размера — не декодируем
       const sz = firstSize;
@@ -79,8 +83,9 @@ export async function captureStitch(tabId: number, windowId: number, mode: Captu
         frames.push({ blob, dstY, h: sz.h });
       }
       progress(0.06 + 0.8 * Math.min(1, (y + viewH) / totalCss));
-      if (!hidden && s.hideStickyOnScroll) { await run(tabId, ps.hideFixed); hidden = true; }
       if (frames.length * viewH * scale > MAX_TOTAL_H) { warnings.push('warnTruncated'); break; }
+      // Следующий кадр — от фактической позиции: если сайт сдвинул прокрутку, между кадрами не будет дыры.
+      y = Math.max(y + 1, Math.floor(actual) + viewH);
     }
 
     let totalH = Math.round(totalCss * scale);

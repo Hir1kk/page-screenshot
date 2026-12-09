@@ -22,6 +22,7 @@ const S = [
 ['vApply','Применить','Apply'],
 ['vCancel','Отмена','Cancel'],
 ['vResetCrop','Сбросить обрезку','Reset crop'],
+['vWhole','Целиком','Fit page'],
 ['vFit','По ширине','Fit width'],
 ['v100','100%','100%'],
 ['vInfo','Информация','Info'],

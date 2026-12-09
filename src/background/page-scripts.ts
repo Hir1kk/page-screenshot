@@ -51,7 +51,7 @@ export function prepare(opts: PrepareOpts): void {
   const w = window as any;
   if (!w.__ps) {
     const de = document.scrollingElement || document.documentElement;
-    w.__ps = { y: de.scrollTop, x: de.scrollLeft, hidden: [] as [HTMLElement, string][] };
+    w.__ps = { y: de.scrollTop, x: de.scrollLeft };
   }
   document.getElementById('__ps_style')?.remove();
   const st = document.createElement('style');
@@ -75,7 +75,7 @@ export function expandInner(): void {
   const w = window as any;
   const sc = document.querySelector('[data-ps-scroller]') as HTMLElement | null;
   if (!sc) return;
-  if (!w.__ps) w.__ps = { y: 0, x: 0, hidden: [] };
+  if (!w.__ps) w.__ps = { y: 0, x: 0 };
   w.__ps.scroller = sc;
   w.__ps.innerTop = sc.scrollTop;
   w.__ps.changed = [];
@@ -100,30 +100,85 @@ export function undoExpand(): void {
   if (s.scroller) { s.scroller.setAttribute('data-ps-scroller', '1'); s.scroller.scrollTop = s.innerTop; }
 }
 
-export function scrollStep(y: number): Promise<number> {
-  const inner = document.querySelector('[data-ps-scroller]') as HTMLElement | null;
-  const el = inner || document.scrollingElement || document.documentElement;
-  el.scrollTop = y;
-  return new Promise((resolve) => {
-    requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => resolve(el.scrollTop), 60)));
-  });
-}
+/**
+ * Как обращаться с закреплёнными элементами в кадре склейки:
+ * none — ничего не трогать; first — видна шапка (прижатое к верху), скрыто прижатое к низу;
+ * middle — скрыто всё закреплённое; last — видно прижатое к низу, скрыта шапка.
+ */
+export type FixedPhase = 'none' | 'first' | 'middle' | 'last';
 
-export function hideFixed(): number {
+/**
+ * Прокручивает страницу (или внутренний контейнер) к y и готовит кадр склейки.
+ * Закреплённые элементы ищутся заново в каждом кадре: многие сайты (Steam, «появляющиеся» шапки)
+ * делают элемент fixed скриптом только после прокрутки, и разовая проверка их пропускает.
+ * - sticky становится обычным (relative без смещения) и попадает в снимок один раз, на своём месте;
+ * - фон с background-attachment: fixed переводится в scroll, чтобы не повторяться в каждом кадре;
+ * - fixed скрывается по фазе; полноэкранные подложки и fixed внутри трансформированных
+ *   контейнеров (они ведут себя как обычные) не трогаются.
+ * Возвращает фактическую позицию прокрутки.
+ */
+export function frameAt(y: number, phase: FixedPhase): Promise<number> {
   const w = window as any;
-  if (!w.__ps) w.__ps = { y: 0, x: 0, hidden: [] };
-  let n = 0;
-  document.querySelectorAll('body *').forEach((node) => {
-    const el = node as HTMLElement;
-    if (el.id === '__ps_overlay') return;
-    const pos = getComputedStyle(el).position;
-    if (pos === 'fixed' || pos === 'sticky') {
-      w.__ps.hidden.push([el, el.style.visibility]);
-      el.style.setProperty('visibility', 'hidden', 'important');
-      n++;
+  if (!w.__ps) w.__ps = { y: 0, x: 0 };
+  const inner = document.querySelector('[data-ps-scroller]') as HTMLElement | null;
+  const sc = inner || document.scrollingElement || document.documentElement;
+  const settle = () => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 60))));
+  const tmp: Map<HTMLElement, Map<string, [string, string]>> = w.__ps.tmp || (w.__ps.tmp = new Map());
+  const set = (el: HTMLElement, prop: string, val: string) => {
+    let m = tmp.get(el);
+    if (!m) { m = new Map(); tmp.set(el, m); }
+    if (!m.has(prop)) m.set(prop, [el.style.getPropertyValue(prop), el.style.getPropertyPriority(prop)]);
+    el.style.setProperty(prop, val, 'important');
+  };
+  const unset = (el: HTMLElement, prop: string) => {
+    const o = tmp.get(el)?.get(prop);
+    if (!o) return;
+    if (o[0]) el.style.setProperty(prop, o[0], o[1]); else el.style.removeProperty(prop);
+    tmp.get(el)!.delete(prop);
+  };
+  // fixed внутри transform/filter/contain позиционируется относительно предка, а не экрана.
+  const contained = (el: HTMLElement) => {
+    for (let p = el.parentElement; p && p !== document.documentElement; p = p.parentElement) {
+      const s = getComputedStyle(p);
+      if (s.transform !== 'none' || s.filter !== 'none' || s.perspective !== 'none' ||
+        /paint|layout|strict|content/.test(s.contain) || /transform|filter|perspective/.test(s.willChange)) return true;
     }
+    return false;
+  };
+
+  sc.scrollTop = y;
+  return settle().then(() => {
+    // Сайт мог сам сдвинуть прокрутку, когда его скрипт закрепил элемент (так делает Steam): возвращаем на место.
+    if (Math.abs(sc.scrollTop - y) > 1) { sc.scrollTop = y; return settle(); }
+  }).then(() => {
+    if (phase === 'none') return sc.scrollTop;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const walk = (root: Document | ShadowRoot) => {
+      root.querySelectorAll('*').forEach((node) => {
+        const el = node as HTMLElement;
+        if (el.shadowRoot) walk(el.shadowRoot);
+        if (el.id === '__ps_overlay' || !el.style) return;
+        const cs = getComputedStyle(el);
+        if (cs.backgroundAttachment.includes('fixed')) set(el, 'background-attachment', 'scroll');
+        const pos = cs.position;
+        if (pos === 'sticky' || pos === '-webkit-sticky') {
+          set(el, 'position', 'relative');
+          for (const p of ['top', 'bottom', 'left', 'right']) set(el, p, 'auto');
+          return;
+        }
+        if (pos !== 'fixed') return;
+        const r = el.getBoundingClientRect();
+        if (r.width * r.height >= vw * vh * 0.85 || contained(el)) return;
+        const bottom = r.top + r.height / 2 > vh / 2;
+        const hide = phase === 'middle' || (phase === 'first' && bottom) || (phase === 'last' && !bottom);
+        if (hide) { set(el, 'visibility', 'hidden'); set(el, 'opacity', '0'); }
+        else { unset(el, 'visibility'); unset(el, 'opacity'); }
+      });
+    };
+    walk(document);
+    return settle().then(() => sc.scrollTop);
   });
-  return n;
 }
 
 /** Есть ли на странице отложенно загружаемые изображения/фреймы (иначе пролистывание не нужно). */
@@ -164,8 +219,10 @@ export function restore(): void {
   document.getElementById('__ps_overlay')?.remove();
   const s = w.__ps;
   if (s) {
-    for (const [el, v] of s.hidden as [HTMLElement, string][]) {
-      if (v) el.style.visibility = v; else el.style.removeProperty('visibility');
+    if (s.tmp) {
+      for (const [el, m] of s.tmp as Map<HTMLElement, Map<string, [string, string]>>) {
+        for (const [prop, [v, prio]] of m) { if (v) el.style.setProperty(prop, v, prio); else el.style.removeProperty(prop); }
+      }
     }
     if (s.changed) {
       for (const [el, st] of s.changed as [HTMLElement, string | null][]) {

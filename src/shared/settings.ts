@@ -20,7 +20,7 @@ export interface Settings {
 }
 
 export const DEFAULTS: Settings = {
-  captureMethod: 'cdp',
+  captureMethod: 'stitch',
   defaultMode: 'full',
   defaultFormat: 'png',
   jpegQuality: 0.92,

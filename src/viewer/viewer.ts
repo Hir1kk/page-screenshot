@@ -191,6 +191,7 @@ function wireUi() {
   $('btn-crop-apply').onclick = () => applyCrop();
   $('btn-crop-cancel').onclick = () => { crop.cancel(); updateCropUi(); };
   $('btn-crop-reset').onclick = () => crop.reset();
+  $('z-whole').onclick = () => zoom.whole();
   $('z-fit').onclick = () => zoom.fit();
   $('z-100').onclick = () => zoom.actual();
   $('z-in').onclick = () => zoom.step(1.25);
@@ -207,7 +208,8 @@ function wireUi() {
     else if (!e.ctrlKey && !e.altKey && !e.metaKey) {
       if (e.key.toLowerCase() === 'c' || e.key === 'с' || e.key === 'С') { if (crop.active) applyCrop(); else { crop.start(); updateCropUi(); } }
       else if (e.key === '0') zoom.actual();
-      else if (e.key.toLowerCase() === 'f' || e.key === 'а') zoom.fit();
+      else if (e.key.toLowerCase() === 'f' || e.key.toLowerCase() === 'а') zoom.whole();
+      else if (e.key.toLowerCase() === 'w' || e.key.toLowerCase() === 'ц') zoom.fit();
       else if (e.key === 'Enter' && crop.active) applyCrop();
       else if (e.key === 'Escape' && crop.active) { crop.cancel(); updateCropUi(); }
     }

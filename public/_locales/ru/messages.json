@@ -70,6 +70,9 @@
   "vResetCrop": {
     "message": "Сбросить обрезку"
   },
+  "vWhole": {
+    "message": "Целиком"
+  },
   "vFit": {
     "message": "По ширине"
   },

@@ -70,6 +70,9 @@
   "vResetCrop": {
     "message": "Reset crop"
   },
+  "vWhole": {
+    "message": "Fit page"
+  },
   "vFit": {
     "message": "Fit width"
   },

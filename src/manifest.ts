@@ -5,7 +5,7 @@ export default defineManifest({
   name: '__MSG_extName__',
   description: '__MSG_extDescription__',
   default_locale: 'ru',
-  version: '1.0.0',
+  version: '1.1.1',
   icons: { '16': 'icons/16.png', '32': 'icons/32.png', '48': 'icons/48.png', '128': 'icons/128.png' },
   action: {
     default_title: '__MSG_actionTitle__',
